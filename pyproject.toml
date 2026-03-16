@@ -1,0 +1,16 @@
+[project]
+name = "fleet-api"
+version = "0.1.0"
+description = "API inicial para gestao de frota com Django e DRF"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django-cors-headers>=4.7.0",
+    "dj-database-url>=3.1.2",
+    "django>=6.0.3",
+    "djangorestframework>=3.16.1",
+    "gunicorn>=25.1.0",
+    "psycopg2-binary>=2.9.11",
+    "python-dotenv>=1.2.2",
+    "whitenoise>=6.12.0",
+]
