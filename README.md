@@ -50,7 +50,9 @@ uv add django djangorestframework psycopg2-binary dj-database-url gunicorn white
 
 - `SECRET_KEY`: chave secreta do Django
 - `DEBUG`: `True` ou `False`
-- `DATABASE_URL`: conexao do banco, preferencialmente PostgreSQL
+- `DATABASE_URL`: conexao principal do banco, preferencialmente PostgreSQL
+- `DATABASE_PUBLIC_URL`: fallback util para conexoes publicas no Railway
+- `PGDATABASE`, `PGHOST`, `PGPASSWORD`, `PGPORT`, `PGUSER`: fallback para montar a conexao quando `DATABASE_URL` nao estiver presente
 - `ALLOWED_HOSTS`: lista separada por virgula
 - `CORS_ALLOW_ALL_ORIGINS`: libera todas as origens em desenvolvimento
 - `CORS_ALLOWED_ORIGINS`: lista separada por virgula
@@ -74,9 +76,14 @@ Cada recurso tambem suporta `GET`, `PUT`, `PATCH` e `DELETE` em `/<id>/`.
    - `SECRET_KEY`
    - `DEBUG=False`
    - `DATABASE_URL`
+   - opcionalmente `DATABASE_PUBLIC_URL`
+   - ou o conjunto `PGDATABASE`, `PGHOST`, `PGPASSWORD`, `PGPORT`, `PGUSER`
    - `ALLOWED_HOSTS`
    - `CSRF_TRUSTED_ORIGINS`
    - `CORS_ALLOWED_ORIGINS` ou `CORS_ALLOW_ALL_ORIGINS=False`
+
+Para Railway, prefira `DATABASE_URL` apontando para o host privado interno do Postgres.
+`DATABASE_PUBLIC_URL` pode ficar disponivel como fallback para acessos externos e ferramentas locais.
 3. Use o comando de deploy com o `Procfile` incluído ou configure manualmente:
 
 ```bash

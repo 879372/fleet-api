@@ -1,6 +1,7 @@
 import importlib.util
 import os
 from pathlib import Path
+from urllib.parse import quote_plus
 
 import dj_database_url
 from dotenv import load_dotenv
@@ -89,7 +90,20 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "fleet_api.wsgi.application"
 
-database_url = os.getenv("DATABASE_URL")
+database_url = os.getenv("DATABASE_URL") or os.getenv("DATABASE_PUBLIC_URL")
+
+if not database_url:
+    pg_host = os.getenv("PGHOST")
+    pg_port = os.getenv("PGPORT", "5432")
+    pg_user = os.getenv("PGUSER")
+    pg_password = os.getenv("PGPASSWORD")
+    pg_database = os.getenv("PGDATABASE")
+
+    if all([pg_host, pg_user, pg_password, pg_database]):
+        database_url = (
+            f"postgresql://{quote_plus(pg_user)}:{quote_plus(pg_password)}@"
+            f"{pg_host}:{pg_port}/{pg_database}"
+        )
 
 if database_url:
     database_options = {"conn_max_age": 600}
